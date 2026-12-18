@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/head :: head ('Accesia - Inicio')"></head>
+
+<body class="d-flex flex-column h-100">
+
+<!-- Insertar el fragmento del header -->
+<header th:replace="fragments/header :: header"></header>
+
+<!-- Contenido dinámico -->
+<main class="position-relative bg-light" style="height: 100vh;">
+    <div class="position-absolute top-50 start-50 translate-middle text-center">
+        <h1 class="display-4 fw-bold" th:text="#{msg.title}">Accesia</h1>
+        <p class="lead text-muted fst-italic" th:text="#{msg.index.slogan}"></p>
+        <p class="lead text-muted">
+            <strong>Rubén</strong> - <span th:text="#{msg.index.description}"></span>
+        </p>
+        <a sec:authorize="hasRole('USER')" th:href="@{/establecimientos}" class="btn btn-primary me-2" th:text="#{msg.header.establecimientos}"></a>
+        <a sec:authorize="hasRole('USER')" th:href="@{/tipos-entrada}" class="btn btn-outline-primary" th:text="#{msg.header.tiposEntrada}"></a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}" class="btn btn-primary" th:text="#{msg.header.users}"></a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn btn-primary" th:text="#{msg.header.login}"></a>
+    </div>
+</main>
+
+<!-- Insertar el fragmento del footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + ${user.email})}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <!-- Título: Detalle Usuario: {email} -->
+        <h1>
+            <span th:text="#{msg.user-detail.title}"></span>:
+            <span th:text="${user.email}"></span>
+        </h1>
+
+        <!-- Datos básicos del usuario -->
+        <div class="mt-3">
+            <h2 class="h5" th:text="#{msg.user-detail.section.userData}"></h2>
+            <dl class="row">
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.id}"></dt>
+                <dd class="col-sm-9" th:text="${user.id}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.email}"></dt>
+                <dd class="col-sm-9" th:text="${user.email}"></dd>
+
+            </dl>
+        </div>
+
+        <!-- Información de estado y seguridad -->
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.user-detail.section.securityData}"></h2>
+            <dl class="row">
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.active}"></dt>
+                <dd class="col-sm-9" th:text="${user.active}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.accountNonLocked}"></dt>
+                <dd class="col-sm-9" th:text="${user.accountNonLocked}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.lastPasswordChange}"></dt>
+                <dd class="col-sm-9" th:text="${#temporals.format(user.lastPasswordChange, 'dd/MM/yyyy HH:mm')}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.passwordExpiresAt}"></dt>
+                <dd class="col-sm-9" th:text="${#temporals.format(user.passwordExpiresAt, 'dd/MM/yyyy HH:mm')}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.failedLoginAttempts}"></dt>
+                <dd class="col-sm-9" th:text="${user.failedLoginAttempts}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.emailVerified}"></dt>
+                <dd class="col-sm-9" th:text="${user.emailVerified}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.user-detail.field.mustChangePassword}"></dt>
+                <dd class="col-sm-9" th:text="${user.mustChangePassword}"></dd>
+            </dl>
+            <!-- Roles del usuario -->
+            <dt class="col-sm-3" th:text="#{msg.user-detail.field.roles}"></dt>
+            <dd class="col-sm-9">
+                <!-- Lista de roles si existen -->
+                <ul class="mb-0"
+                    th:if="${user.roles != null and !#lists.isEmpty(user.roles)}">
+                    <li th:each="roleName : ${user.roles}"
+                        th:text="${roleName}">
+                    </li>
+                </ul>
+
+                <!-- Mensaje si no tiene roles -->
+                <span class="text-muted"
+                      th:if="${user.roles == null or #lists.isEmpty(user.roles)}"
+                      th:text="#{msg.user-detail.field.roles.empty}">
+                    </span>
+            </dd>
+        </div>
+
+        <!-- ─────────────────────────────────────────── -->
+        <!-- SECCIÓN: Perfil de Usuario -->
+        <!-- ─────────────────────────────────────────── -->
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.user-detail.section.profileData}">Perfil del usuario</h2>
+
+            <!-- Si NO hay datos de perfil (todos los campos de perfil son null) -->
+            <div th:if="${user.firstName == null and user.lastName == null and user.phoneNumber == null and
+                 user.profileImage == null and user.bio == null and user.locale == null}" class="alert alert-info"
+                 th:text="#{msg.user-detail.profile.empty}">
+                Este usuario no tiene perfil asociado.
+            </div>
+
+            <!-- Si SÍ hay algún dato de perfil -->
+            <div th:if="${user.firstName != null or user.lastName != null or user.phoneNumber != null or
+                 user.profileImage != null or user.bio != null or user.locale != null}">
+                <dl class="row">
+
+                    <dt class="col-sm-3" th:text="#{msg.user-detail.profile.field.firstName}"></dt>
+                    <dd class="col-sm-9" th:text="${user.firstName}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.user-detail.profile.field.lastName}"></dt>
+                    <dd class="col-sm-9" th:text="${user.lastName}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.user-detail.profile.field.phoneNumber}"></dt>
+                    <dd class="col-sm-9" th:text="${user.phoneNumber}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.user-detail.profile.field.locale}"></dt>
+                    <dd class="col-sm-9" th:text="${user.locale}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.user-detail.profile.field.bio}"></dt>
+                    <dd class="col-sm-9" th:text="${user.bio}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.user-detail.profile.field.profileImage}"></dt>
+                    <dd class="col-sm-9">
+                        <div th:if="${user.profileImage == null}">
+                            <span class="text-muted" th:text="#{msg.user-detail.profile.noImage}"></span>
+                        </div>
+
+                        <div th:if="${user.profileImage != null}">
+                            <img th:src="@{${user.profileImage}}" alt="Foto perfil" class="img-thumbnail rounded"
+                                 style="max-width: 150px;"/>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Botón Volver -->
+        <div class="mt-3">
+            <a class="btn btn-secondary"
+               th:href="@{/users}"
+               th:text="#{msg.user-detail.action.back}">
+                Volver
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

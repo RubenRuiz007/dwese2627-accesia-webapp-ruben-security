@@ -1,0 +1,92 @@
+<header th:fragment="header" class="border-bottom bg-light" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/images/logo.svg}" alt="Accesia" width="40" height="32" class="me-2">
+                <span class="fw-semibold text-primary" th:text="#{msg.title}">Accesia</span>
+            </a>
+
+            <!-- Botón hamburguesa -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Contenido colapsable -->
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <!-- Menú principal -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}" th:text="#{msg.header.home}">Inicio</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('USER')">
+                        <a class="nav-link" th:href="@{/establecimientos}" th:text="#{msg.header.establecimientos}">Establecimientos</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('USER')">
+                        <a class="nav-link" th:href="@{/tipos-entrada}" th:text="#{msg.header.tiposEntrada}">Tipos de entrada</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link" th:href="@{/users}" th:text="#{msg.header.users}">Usuarios</a>
+                    </li>
+                </ul>
+
+                <!-- Texto de bienvenida (solo con la sesión iniciada) -->
+                <div class="d-none d-lg-flex align-items-center me-3" sec:authorize="isAuthenticated()">
+                    <span class="small text-secondary fw-medium me-1" th:text="#{msg.header.welcome}">Bienvenido,</span>
+                    <span class="small fw-semibold text-primary text-truncate" style="max-width:220px"
+                          sec:authentication="name"></span>
+                </div>
+
+                <!-- Selector de idioma (conserva el id de la página actual) -->
+                <form method="get"
+                      class="d-lg-flex align-items-center me-3"
+                      th:action="@{''}">
+
+                    <input type="hidden" name="id"
+                           th:if="${param.id != null}"
+                           th:value="${param.id[0]}">
+                    <input type="hidden" name="token"
+                           th:if="${param.token != null}"
+                           th:value="${param.token[0]}">
+
+                    <label for="langSelect" class="visually-hidden" th:text="#{msg.header.language}">Idioma</label>
+                    <select id="langSelect" name="lang" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option value="es" th:selected="${#locale.language == 'es'}">Español</option>
+                        <option value="en" th:selected="${#locale.language == 'en'}">English</option>
+                    </select>
+                </form>
+
+                <!-- Botón de login (solo sin la sesión iniciada) -->
+                <div sec:authorize="!isAuthenticated()">
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/login}" th:text="#{msg.header.login}">Iniciar sesión</a>
+                </div>
+
+                <!-- Avatar y menú usuario (solo con la sesión iniciada) -->
+                <div class="dropdown text-end" sec:authorize="isAuthenticated()">
+                    <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <img th:src="@{/images/avatar.svg}" alt="avatar" width="40" height="40"
+                             class="rounded-circle border border-2 border-primary-subtle">
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end text-small shadow">
+                        <li><a class="dropdown-item" th:href="@{/profile/edit}" th:text="#{msg.header.profile}">Editar perfil</a></li>
+                        <li><a class="dropdown-item" th:href="@{/auth/forgot-password}" th:text="#{msg.header.password}">Cambiar contraseña</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <!-- Spring Security pide que el cierre de sesión sea por POST -->
+                            <form th:action="@{/logout}" method="post" class="m-0">
+                                <button type="submit" class="dropdown-item text-danger" th:text="#{msg.header.logout}">Cerrar sesión</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>

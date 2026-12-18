@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + #{msg.user-list.title})}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="list-page">
+    <div class="list-card list-card-wide">
+
+        <!-- Título listado -->
+        <h1 th:text="#{msg.user-list.title}"></h1>
+
+        <!-- Botón para añadir nuevo usuario -->
+        <a th:href="@{/users/new}"
+           class="btn btn-success"
+           th:text="#{msg.user-list.add-link}"></a>
+
+        <!-- Mensaje de error -->
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}"></div>
+
+        <!-- Tabla de usuarios -->
+        <table class="table table-bordered table-striped mt-3">
+            <thead>
+            <tr>
+                <!-- ID -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('id')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'id,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.id}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Email -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('email')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'email,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.email}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Active -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('active')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'active,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.active}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Account non locked -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('accountNonLocked')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'accountNonLocked,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.accountNonLocked}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Last password change -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('lastPasswordChange')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'lastPasswordChange,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.lastPasswordChange}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Password expires at -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('passwordExpiresAt')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'passwordExpiresAt,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.passwordExpiresAt}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Failed login attempts -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('failedLoginAttempts')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'failedLoginAttempts,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.failedLoginAttempts}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Email verified -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('emailVerified')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'emailVerified,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.emailVerified}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Must change password -->
+                <th th:with="
+                    order=${page.sort.getOrderFor('mustChangePassword')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none"
+                       th:href="@{/users(page=${page.number}, size=${page.size}, sort=${'mustChangePassword,' + nextDir})}">
+                        <span th:text="#{msg.user-list.col.mustChangePassword}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <!-- Roles (no sortable) -->
+                <th th:text="#{msg.user-list.col.roles}">Roles</th>
+
+                <!-- Actions (not sortable) -->
+                <th th:text="#{msg.user-list.col.actions}"></th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="user : ${page.content}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.active}"></td>
+                <td th:text="${user.accountNonLocked}"></td>
+                <td th:text="${#temporals.format(user.lastPasswordChange, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${#temporals.format(user.passwordExpiresAt, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${user.failedLoginAttempts}"></td>
+                <td th:text="${user.emailVerified}"></td>
+                <td th:text="${user.mustChangePassword}"></td>
+
+                <!-- Roles: join de la lista con comas -->
+                <td th:text="${#lists.isEmpty(user.roles)} ? '-' : ${#strings.listJoin(user.roles, ', ')}"></td>
+
+                <td>
+                    <!-- Ver detalle -->
+                    <a th:href="@{/users/detail(id=${user.id})}"
+                       class="btn btn-outline-secondary btn-sm me-1"
+                       th:text="#{msg.user-list.viewDetail}"></a>
+
+                    <!-- Editar -->
+                    <a th:href="@{/users/edit(id=${user.id})}"
+                       class="btn btn-primary btn-sm"
+                       th:text="#{msg.user-list.action.edit}"></a>
+
+                    <!-- Eliminar -->
+                    <form th:action="@{/users/delete}" method="post" class="d-inline">
+                        <input type="hidden" name="id" th:value="${user.id}"/>
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                th:text="#{msg.user-list.action.delete}"
+                                th:onclick="|return confirm('#{msg.user-list.confirm.delete}');|"></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- Paginación -->
+        <div class="d-flex justify-content-between align-items-center mt-3"
+             th:if="${page.totalPages > 0}">
+
+            <!-- Info de página -->
+            <div>
+                <span th:text="#{msg.pagination.info(${page.number} + 1, ${page.totalPages}, ${page.totalElements})}"></span>
+            </div>
+
+            <!-- Controles de paginación -->
+            <nav th:aria-label="#{msg.pagination.aria.label}">
+                <ul class="pagination mb-0">
+
+                    <!-- Botón Anterior -->
+                    <li class="page-item"
+                        th:classappend="${page.first} ? ' disabled'">
+                        <a class="page-link"
+                           th:href="@{/users(page=${page.number - 1}, size=${page.size}, sort=${sortParam})}"
+                           th:aria-label="#{msg.pagination.prev}">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+
+                    <!-- Números de página -->
+                    <li class="page-item"
+                        th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+                        th:classappend="${i} == ${page.number} ? ' active'">
+                        <a class="page-link"
+                           th:text="${i + 1}"
+                           th:href="@{/users(page=${i}, size=${page.size}, sort=${sortParam})}">
+                        </a>
+                    </li>
+
+                    <!-- Botón Siguiente -->
+                    <li class="page-item"
+                        th:classappend="${page.last} ? ' disabled'">
+                        <a class="page-link"
+                           th:href="@{/users(page=${page.number + 1}, size=${page.size}, sort=${sortParam})}"
+                           th:aria-label="#{msg.pagination.next}">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Volver -->
+        <a th:href="@{/}" class="btn btn-secondary" th:text="#{msg.error.back}"></a>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>
